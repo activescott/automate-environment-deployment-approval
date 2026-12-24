@@ -29,12 +29,12 @@ test("run with only actor_allow_list", async () => {
   const execResult: Buffer = cp.execFileSync(
     nodePath,
     [codePath],
-    options
+    options,
   ) as Buffer
   const output = execResult.toString()
   console.log(output)
   expect(output).toMatch(
-    /^::warning::Skipping all requests since DEBUG_SKIP_ALL_REQUESTS found/m
+    /^::warning::Skipping all requests since DEBUG_SKIP_ALL_REQUESTS found/m,
   )
 })
 
@@ -57,12 +57,12 @@ test("run with only run_id_allow_list", async () => {
   const execResult: Buffer = cp.execFileSync(
     nodePath,
     [codePath],
-    options
+    options,
   ) as Buffer
   const output = execResult.toString()
   console.log(output)
   expect(output).toMatch(
-    /^::warning::Skipping all requests since DEBUG_SKIP_ALL_REQUESTS found/m
+    /^::warning::Skipping all requests since DEBUG_SKIP_ALL_REQUESTS found/m,
   )
 })
 
@@ -85,11 +85,11 @@ test("run with both parameters", async () => {
   const execResult: Buffer = cp.execFileSync(
     nodePath,
     [codePath],
-    options
+    options,
   ) as Buffer
   const output = execResult.toString()
   console.log(output)
   expect(output).toMatch(
-    /^::warning::Skipping all requests since DEBUG_SKIP_ALL_REQUESTS found/m
+    /^::warning::Skipping all requests since DEBUG_SKIP_ALL_REQUESTS found/m,
   )
 })

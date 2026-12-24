@@ -14,31 +14,31 @@ export const ActionInputNames = {
  * process.env[getEnvironmentNameForInput("SKIP_APPROVALS_FOR_TESTING")] = "true"
  */
 export function getEnvironmentNameForInput<
-  TInputName extends keyof typeof ActionInputNames
+  TInputName extends keyof typeof ActionInputNames,
 >(inputName: TInputName): string {
   return `INPUT_${ActionInputNames[inputName].toUpperCase()}`
 }
 
 export function setInputValueInEnvironment<
-  TInputName extends keyof typeof ActionInputNames
+  TInputName extends keyof typeof ActionInputNames,
 >(inputName: TInputName, value: string): void {
   process.env[getEnvironmentNameForInput(inputName)] = value
 }
 
 export function deleteInputValueInEnvironment<
-  TInputName extends keyof typeof ActionInputNames
+  TInputName extends keyof typeof ActionInputNames,
 >(inputName: TInputName): void {
   delete process.env[getEnvironmentNameForInput(inputName)]
 }
 
 export function getMultilineInput<
-  TInputName extends keyof typeof ActionInputNames
+  TInputName extends keyof typeof ActionInputNames,
 >(inputName: TInputName, isRequired: boolean = true): string[] {
   return core.getMultilineInput(inputName, { required: isRequired })
 }
 
 export function getStringInput<
-  TInputName extends keyof typeof ActionInputNames
+  TInputName extends keyof typeof ActionInputNames,
 >(inputName: TInputName, isRequired: boolean = true): string {
   return core.getInput(inputName, { required: isRequired })
 }

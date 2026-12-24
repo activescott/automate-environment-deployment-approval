@@ -9,17 +9,17 @@ export async function findAndApproveDeployments(
   actorAllowList: string[],
   environmentAllowList: string[],
   runIdAllowList: string[],
-  approvalComment: string
+  approvalComment: string,
 ): Promise<void> {
   trace.debug("Fetching runs for repo:", repo)
   const waitingRunsResponse = await octo.getWaitingWorkflowRuns(repo)
   trace.debug(
     "Found %s waiting runs as follows: ",
     waitingRunsResponse.data.total_count,
-    waitingRunsResponse.data.workflow_runs.map((run) => run.display_title)
+    waitingRunsResponse.data.workflow_runs.map((run) => run.display_title),
   )
   const runs: PartialWorkflowRun[] = validateRuns(
-    waitingRunsResponse.data.workflow_runs
+    waitingRunsResponse.data.workflow_runs,
   )
   const deploysToApprove = await filterDeploymentsToApprove(
     runs,
@@ -27,11 +27,11 @@ export async function findAndApproveDeployments(
     octo,
     repo,
     environmentAllowList,
-    runIdAllowList
+    runIdAllowList,
   )
   trace.notice(
     "Found %d deploys that should be approved...",
-    deploysToApprove.length
+    deploysToApprove.length,
   )
   for await (const deploy of deploysToApprove) {
     if (!deploy) {
@@ -49,19 +49,19 @@ export async function findAndApproveDeployments(
         "Approving deployment to %s triggered by %s for run %s...",
         environment.name,
         actor.login,
-        run.display_title
+        run.display_title,
       )
       await octo.approveDeployment(
         repo,
         run,
         deploy.environment,
-        approvalComment
+        approvalComment,
       )
       trace.notice(
         "Approved deployment to %s triggered by %s for run %s.",
         environment.name,
         actor.login,
-        run.display_title
+        run.display_title,
       )
     } catch (err) {
       const msg = `Failed to approve deployment for run '${
@@ -102,11 +102,11 @@ async function filterDeploymentsToApprove(
   octo: Octo,
   repo: { owner: string; repo: string },
   environmentAllowList: string[],
-  runIdAllowList: string[]
+  runIdAllowList: string[],
 ): Promise<DeployForApproval[]> {
   trace.debug(
     "Filtering the following workflow runs:",
-    runs.map((run) => `#${run.id}: ${run.display_title}}`)
+    runs.map((run) => `#${run.id}: ${run.display_title}}`),
   )
   const filteredDeployPromises = runs.map(async (run) => {
     const actor = run.actor && run.actor.login
@@ -116,7 +116,7 @@ async function filterDeploymentsToApprove(
         run.display_title,
         run.id,
         actor,
-        actorAllowList
+        actorAllowList,
       )
       return null
     }
@@ -129,14 +129,14 @@ async function filterDeploymentsToApprove(
         run.display_title,
         run.id,
         run.id,
-        runIdAllowList
+        runIdAllowList,
       )
       return null
     }
     const deploys = await octo.getPendingDeploymentsForRun(repo, run.id)
     trace.debug(
       "Found the following deploys for workflow run: " +
-        inspect(deploys.data.map((deploy) => deploy.environment.name))
+        inspect(deploys.data.map((deploy) => deploy.environment.name)),
     )
     const currentUser = await octo.currentUser()
     const approvable = deploys.data.filter((deploy) => {
@@ -149,7 +149,7 @@ async function filterDeploymentsToApprove(
           run.display_title,
           run.id,
           deploy.environment.name,
-          environmentAllowList
+          environmentAllowList,
         )
         return false
       }
@@ -159,7 +159,7 @@ async function filterDeploymentsToApprove(
           currentUser.login,
           run.display_title,
           run.id,
-          deploy.environment.name
+          deploy.environment.name,
         )
         // This WILL fail later if we allow it to continue and doesn't have any better error information (only 'HttpError: Validation Failed')
         return false
@@ -172,7 +172,7 @@ async function filterDeploymentsToApprove(
         `Deployment '%s' (%s) to environment '%s' will be approved...`,
         run.display_title,
         run.id,
-        deploy.environment.name
+        deploy.environment.name,
       )
       if (!deploy.environment.name) {
         throw new Error("environment does not have name")
@@ -194,6 +194,6 @@ async function filterDeploymentsToApprove(
   // note that these can be promises:
   const filteredDeploys = await Promise.all(filteredDeployPromises)
   return filteredDeploys.filter(
-    (deploy) => deploy != null
+    (deploy) => deploy != null,
   ) as DeployForApproval[]
 }

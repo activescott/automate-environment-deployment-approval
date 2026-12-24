@@ -36,7 +36,7 @@ export function getWaitingWorkflowRunsResponseTestData(): GetWorkflowRunsRespons
 }
 
 export function getPendingDeploymentsForRunTestData(
-  run_id: number
+  run_id: number,
 ): PendingDeploymentsResponse {
   /* eslint-disable no-magic-numbers */
   if (run_id === 3927176162) {
@@ -47,7 +47,7 @@ export function getPendingDeploymentsForRunTestData(
     // eslint-disable-next-line no-console
     console.error(
       "Unexpected workflow run_id in getPendingDeploymentsForRunTestData",
-      run_id
+      run_id,
     )
     return {
       status: 200,
