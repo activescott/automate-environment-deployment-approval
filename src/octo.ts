@@ -122,7 +122,7 @@ class OctoImpl implements Octo {
       "POST /repos/{owner}/{repo}/actions/runs/{run_id}/pending_deployments",
       {
         ...repo,
-        run_id: run.id,
+        run_id: Number(run.id),
         environment_ids: [environment.id],
         state: "approved",
         comment,

@@ -36547,7 +36547,7 @@ async function filterDeploymentsToApprove(runs, actorAllowList, octo, repo, envi
             warning("Run '%s (%s)' has a deployment pending approval but the run ID '%s' is not allowed. Allowed run IDs are '%O' and are specified in the `run_id_allow_list` input.", run.display_title, run.id, run.id, runIdAllowList);
             return null;
         }
-        const deploys = await octo.getPendingDeploymentsForRun(repo, run.id);
+        const deploys = await octo.getPendingDeploymentsForRun(repo, Number(run.id));
         debug("Found the following deploys for workflow run: " +
             (0,external_node_util_.inspect)(deploys.data.map((deploy) => deploy.environment.name)));
         const currentUser = await octo.currentUser();
@@ -36661,7 +36661,7 @@ class OctoImpl {
     async approveDeployment(repo, run, environment, comment) {
         const resp = await this.doRequest("POST /repos/{owner}/{repo}/actions/runs/{run_id}/pending_deployments", {
             ...repo,
-            run_id: run.id,
+            run_id: Number(run.id),
             environment_ids: [environment.id],
             state: "approved",
             comment,
