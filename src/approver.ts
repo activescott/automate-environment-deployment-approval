@@ -133,7 +133,7 @@ async function filterDeploymentsToApprove(
       )
       return null
     }
-    const deploys = await octo.getPendingDeploymentsForRun(repo, run.id)
+    const deploys = await octo.getPendingDeploymentsForRun(repo, Number(run.id))
     trace.debug(
       "Found the following deploys for workflow run: " +
         inspect(deploys.data.map((deploy) => deploy.environment.name))
