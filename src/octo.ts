@@ -14,13 +14,13 @@ export interface Octo {
   getWaitingWorkflowRuns(repo: Repo): Promise<GetWorkflowRunsResponse>
   getPendingDeploymentsForRun(
     repo: Repo,
-    run_id: number
+    run_id: number,
   ): Promise<PendingDeploymentsResponse>
   approveDeployment(
     repo: Repo,
     run: PartialWorkflowRun,
     environment: EnvironmentPartial,
-    comment: string
+    comment: string,
   ): Promise<
     Endpoints["POST /repos/{owner}/{repo}/actions/runs/{run_id}/pending_deployments"]["response"]
   >
@@ -72,20 +72,23 @@ export type EnvironmentPartial = {
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 type RawData = any
 class OctoImpl implements Octo {
-  public constructor(private repo: Repo, private octokit: OctoKitPartial) {}
+  public constructor(
+    private repo: Repo,
+    private octokit: OctoKitPartial,
+  ) {}
 
   public async getWaitingWorkflowRuns(
-    repo: Repo
+    repo: Repo,
   ): Promise<GetWorkflowRunsResponse> {
     const runs = await this.doRequest(
       "GET /repos/{owner}/{repo}/actions/runs",
       {
         ...repo,
-      }
+      },
     )
     // NOTE: you can pass status=waiting above but github doesn't always return a workflow run that has status waiting so we manually filter them here:
     runs.data.workflow_runs = runs.data.workflow_runs.filter(
-      (run) => run.status === "waiting"
+      (run) => run.status === "waiting",
     )
     runs.data.total_count = runs.data.workflow_runs.length
     return runs
@@ -93,7 +96,7 @@ class OctoImpl implements Octo {
 
   public async getPendingDeploymentsForRun(
     repo: Repo,
-    run_id: number
+    run_id: number,
   ): Promise<
     Endpoints["GET /repos/{owner}/{repo}/actions/runs/{run_id}/pending_deployments"]["response"]
   > {
@@ -102,7 +105,7 @@ class OctoImpl implements Octo {
       {
         ...repo,
         run_id: run_id,
-      }
+      },
     )
     return deploys
   }
@@ -111,7 +114,7 @@ class OctoImpl implements Octo {
     repo: Repo,
     run: PartialWorkflowRun,
     environment: EnvironmentPartial,
-    comment: string
+    comment: string,
   ): Promise<
     Endpoints["POST /repos/{owner}/{repo}/actions/runs/{run_id}/pending_deployments"]["response"]
   > {
@@ -123,7 +126,7 @@ class OctoImpl implements Octo {
         environment_ids: [environment.id],
         state: "approved",
         comment,
-      }
+      },
     )
     return resp
   }
@@ -146,7 +149,7 @@ class OctoImpl implements Octo {
   private async dumpResponse(
     method: "GET" | "POST" | "PUT" | string,
     pathAfterRepo: string,
-    response: Promise<RawData> | RawData
+    response: Promise<RawData> | RawData,
   ): Promise<void> {
     if (process.env.NODE_ENV === "production") {
       return
@@ -159,13 +162,13 @@ class OctoImpl implements Octo {
     await mkdir("./responses", { recursive: true })
     await writeFile(
       `./responses/${method}--repos-${pathAfterRepo}.json`,
-      JSON.stringify(responseData, null, "  ")
+      JSON.stringify(responseData, null, "  "),
     )
   }
 
   private async doRequest<R extends Route & keyof Endpoints>(
     route: keyof Endpoints | R,
-    options?: Endpoints[R]["parameters"] & RequestParameters
+    options?: Endpoints[R]["parameters"] & RequestParameters,
   ): Promise<Endpoints[R]["response"]> {
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const result = await this.octokit.request(route, options as any)

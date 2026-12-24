@@ -26,13 +26,13 @@ test.each(TEST_CASES)(
     expectedApprovalCount: number | string[],
     actorAllowList: number | string[],
     environmentAllowList: number | string[],
-    runIdAllowList: number | string[]
+    runIdAllowList: number | string[],
   ) => {
     const kitStub = createOctoKitStub()
     const octo: Octo = createOcto(TestRepo, kitStub)
     const octoStub = sinon.stub(octo)
     octoStub.getWaitingWorkflowRuns.resolves(
-      getWaitingWorkflowRunsResponseTestData()
+      getWaitingWorkflowRunsResponseTestData(),
     )
     octoStub.getPendingDeploymentsForRun.callsFake((repo: Repo, id: number) => {
       return Promise.resolve(getPendingDeploymentsForRunTestData(id))
@@ -43,10 +43,10 @@ test.each(TEST_CASES)(
       TestRepo,
       actorAllowList as string[],
       environmentAllowList as string[],
-      runIdAllowList as string[]
+      runIdAllowList as string[],
     )
     expect(octoStub.approveDeployment.callCount).toStrictEqual(
-      expectedApprovalCount
+      expectedApprovalCount,
     )
-  }
+  },
 )

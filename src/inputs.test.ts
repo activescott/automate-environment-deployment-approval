@@ -5,7 +5,7 @@ describe("input", () => {
   afterEach(() => {
     for (const key of Object.keys(inputs.ActionInputNames)) {
       inputs.deleteInputValueInEnvironment(
-        key as unknown as keyof typeof inputs.ActionInputNames
+        key as unknown as keyof typeof inputs.ActionInputNames,
       )
     }
   })

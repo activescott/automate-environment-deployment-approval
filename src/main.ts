@@ -9,7 +9,7 @@ async function run(): Promise<void> {
   try {
     const environments_to_approve = getMultilineInput("environment_allow_list")
     core.info(
-      `input environments_to_approve: ${inspect(environments_to_approve)}`
+      `input environments_to_approve: ${inspect(environments_to_approve)}`,
     )
 
     const actors_to_approve = getMultilineInput("actor_allow_list", false)
@@ -21,7 +21,7 @@ async function run(): Promise<void> {
     // Check if at least one of the inputs is filled
     if (actors_to_approve.length === 0 && run_ids_to_approve.length === 0) {
       throw new Error(
-        "At least one of the inputs must be provided: actor_allow_list or run_id_allow_list"
+        "At least one of the inputs must be provided: actor_allow_list or run_id_allow_list",
       )
     }
 
@@ -40,7 +40,7 @@ async function run(): Promise<void> {
         actors_to_approve,
         environments_to_approve,
         run_ids_to_approve,
-        approval_comment
+        approval_comment,
       )
     } else {
       core.warning("Skipping all requests since DEBUG_SKIP_ALL_REQUESTS found")
