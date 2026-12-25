@@ -42,7 +42,7 @@
     "@octokit/types": "^19.0.0",
     "@types/node": "^26.0.0",
     "@types/sinon": "^22.0.0",
-    "@typescript-eslint/parser": "^4.33.0",
+    "@typescript-eslint/parser": "^8.0.0",
     "@vercel/ncc": "^0.36.1",
     "eslint": "^7.32.0",
     "husky": "^9.0.0",
