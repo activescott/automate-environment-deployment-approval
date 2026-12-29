@@ -1,3 +1,0 @@
-extends:
-  - "@activescott/eslint-config"
-plugins: ["@typescript-eslint"]
