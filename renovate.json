@@ -1,4 +1,12 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": ["github>activescott/.github"]
+  "extends": ["github>activescott/.github"],
+  "packageRules": [
+    {
+      "description": "Hold TypeScript at 6.x until typescript-eslint accepts 7 (its peer range is <6.1.0 in 8.79.0; npm ci fails with ERESOLVE). Remove this rule when typescript-eslint/typescript-eslint#13496 closes and a release ships.",
+      "matchPackageNames": ["typescript"],
+      "matchUpdateTypes": ["major"],
+      "enabled": false
+    }
+  ]
 }
